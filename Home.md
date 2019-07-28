@@ -184,7 +184,7 @@ We use ElastiCache to resolve the session sharing issue between multiple web ser
 
 On the web server, configure php.ini to use Memcached for session sharing.
 
-Edit /etc/php/7.0/apache2/php.ini. Make the following modifications:
+Edit /etc/php/7.2/apache2/php.ini. Make the following modifications:
 
 ~~~~
 session.save_handler = memcached
@@ -205,7 +205,7 @@ session.save_handler = memcache
 session.save_path = "tcp://elasticache-node1:11211,tcp://elasticache-node2:11211,tcp://elasticache-node3:11211"
 ~~~~
 
-Edit /etc/php/7.0/mods-available/memcached.ini, add the following two lines to support session redundancy. Please note that the value of memcache.session_redundancy equals to the number of cache nodes plus 1 (because of a [bug](https://bugs.php.net/bug.php?id=58585) in PHP. 
+Edit /etc/php/7.2/mods-available/memcached.ini, add the following two lines to support session redundancy. Please note that the value of memcache.session_redundancy equals to the number of cache nodes plus 1 (because of a [bug](https://bugs.php.net/bug.php?id=58585) in PHP. 
 
 ~~~~
 memcache.allow_failover=1
@@ -225,7 +225,7 @@ If you don't want to use MemCached, you can Redis to resolve the session sharing
 
 On the web server, configure php.ini to use Redis for session sharing.
 
-Edit /etc/php/7.0/apache2/php.ini. Make the following modifications:
+Edit /etc/php/7.2/apache2/php.ini. Make the following modifications:
 
 ~~~~
 session.save_handler = rediscluster
