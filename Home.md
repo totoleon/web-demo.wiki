@@ -176,7 +176,13 @@ $ cd /var/www/html/web-demo
 $ mysql -h [endpoint-of-rds-instance] -u username -p web_demo < web_demo.sql
 ~~~~
 
-Now, modify config.php with the new database server hostname, username, password, and database name.
+Now, modify config.php with the new database server hostname, username, password, and database name. Change configuration file `/var/www/html/web-demo/config.php` according to your setup.
+```
+$db_hostname = "<RDS_URL>";
+$db_database = "web_demo";
+$db_username = "username";
+$db_password = "password";
+```
 
 **STEP 4 - Create an ElastiCache Memcached Cluster**
 
